@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CocktailPair, DrinkArt, GameArt } from "@/components/Art";
+import { DrinkArt, GameArt } from "@/components/Art";
 import { GateScene } from "@/components/GateScene";
+import { PassScene } from "@/components/PassScene";
 import { Confetti } from "@/components/Confetti";
 
 type Slot = { id: string; label: string; detail: string };
@@ -43,13 +44,6 @@ const emptyRsvp: Rsvp = {
 
 function toggle(list: string[], id: string): string[] {
   return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
-}
-
-function statusLabel(status: string): string {
-  if (status === "coming") return "会来 · Coming";
-  if (status === "maybe") return "看看再说 · Maybe";
-  if (status === "no") return "这次来不了";
-  return "还没选";
 }
 
 const SLOT_FACE: Record<string, { day: string; date: string; when: string }> = {
@@ -253,12 +247,11 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
             </h1>
             <div className="invite-tags">
               <span className="invite-tag peach">暖房派对</span>
-              <span className="invite-tag sage">鸡尾酒 & 桌游</span>
             </div>
             <p className="invite-intro">
-              明义的新家刚刚安顿好，就差你们来热闹一下！
+              明义刚刚安顿好新家，邀请你们来热闹一下！
               <br />
-              一起喝点好喝的，再来几局桌游。
+              一起吃吃喝喝，再来几局桌游。
             </p>
             <p className="house-note">别带礼物，可以带零食饮料 & 桌游</p>
             <form
@@ -316,92 +309,92 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
   }
 
   if (phase === "saved") {
+    const savedDates = selectedSlots.map((slot) => slotFace(slot).date);
+    const savedDrinks = [
+      ...(data.drinks ?? []).filter((drink) => draft.drinkIds.includes(drink.id)).map((drink) => drink.nameZh),
+      draft.customDrink,
+    ].filter(Boolean);
+    const savedGames = [
+      ...(data.games ?? []).filter((game) => draft.gameIds.includes(game.id)).map((game) => game.nameZh),
+      draft.customGame,
+    ].filter(Boolean);
+
     return (
-      <main className="rsvp-page">
-        <InviteHeader />
-        <div className="rsvp-shell">
-        <button className="rsvp-back" type="button" onClick={() => void leave()}>
-          ← 返回邀请卡
-        </button>
+      <main className="pass-page">
         <Confetti fire={confetti} />
-        <section className="paper hero-card pass">
-          <div className="clink">
-            <CocktailPair side="left" />
-            <CocktailPair side="right" />
-          </div>
-          <p className="chip pass-kicker">
-            Party Pass
+        <div className="pass-shell">
+          <p className="pass-done">
+            <span aria-hidden="true">✓</span>
+            回复已提交
           </p>
-          <h1 className="display pass-title">
-            <span className="guest-name">{data.guest.name}</span>
-            <span className="pass-title-line">的派对通行证</span>
+          <h1 className="pass-hero-title">
+            你的派对通行证<span>。</span>
           </h1>
-          <p className="muted pass-subtitle">{data.event.title}</p>
-          <div className="chip-row" style={{ marginTop: 12 }}>
-            <span className="chip">{statusLabel(draft.status)}</span>
-            <span className="chip">钥匙 {data.guest.inviteCode}</span>
-          </div>
-          <div className="pass-block">
-            <span className="pass-label">能来的时段</span>
-            <div className="chip-row">
-              {selectedSlots.length ? (
-                selectedSlots.map((slot) => (
-                  <span className="chip" key={slot.id}>
-                    {slot.label} · {slot.detail}
-                  </span>
-                ))
-              ) : (
-                <span className="muted">还没选时段</span>
-              )}
+          <p className="pass-hero-sub">有好酒，有好玩的，当然也给你留了个位置。</p>
+
+          <article className="ticket">
+            <header className="ticket-bar">
+              <p className="ticket-brand">
+                <span className="ticket-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15">
+                    <path d="M4 11.5 12 5l8 6.5V20H4z" fill="none" stroke="#fff" strokeWidth="1.8" />
+                    <path d="M10 20v-5h4v5" fill="none" stroke="#fff" strokeWidth="1.8" />
+                  </svg>
+                </span>
+                LMY搬家啦！
+              </p>
+              <p className="ticket-pass-label">EVENT 001 · GUEST PASS</p>
+            </header>
+            <div className="ticket-body">
+              <section className="ticket-main">
+                <p className="ticket-eyebrow">—— 暖房派对 · 好友限定</p>
+                <h2 className="ticket-title">
+                  <span>House</span>
+                  <em>Warming!</em>
+                </h2>
+                <div className="ticket-tags">
+                  <span className="ticket-tag peach">2027 年 1 月 · 日期待定</span>
+                  <span className="ticket-tag sage">鸡尾酒 & 桌游</span>
+                </div>
+                <div className="ticket-rule" />
+                <dl className="ticket-facts">
+                  <div className="ticket-fact">
+                    <dt>有空的时间</dt>
+                    <dd>{savedDates.length ? savedDates.join("、") : "未选择"}</dd>
+                  </div>
+                  <div className="ticket-split">
+                    <div className="ticket-fact">
+                      <dt>想喝的饮品</dt>
+                      <dd>{savedDrinks.length ? savedDrinks.join("、") : "未选择"}</dd>
+                    </div>
+                    <div className="ticket-fact">
+                      <dt>想玩的桌游</dt>
+                      <dd>{savedGames.length ? savedGames.join("、") : "未选择"}</dd>
+                    </div>
+                  </div>
+                  {draft.note ? (
+                    <div className="ticket-fact">
+                      <dt>留言</dt>
+                      <dd>{draft.note}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              </section>
+              <aside className="ticket-stub">
+                <PassScene />
+              </aside>
             </div>
-          </div>
-          <div className="pass-block">
-            <span className="pass-label">想喝</span>
-            <div className="chip-row">
-              {[
-                ...(data.drinks ?? []).filter((drink) => draft.drinkIds.includes(drink.id)).map((drink) => drink.nameZh),
-                draft.customDrink,
-              ]
-                .filter(Boolean)
-                .map((drink) => (
-                  <span className="chip" key={drink}>
-                    {drink}
-                  </span>
-                ))}
-              {draft.drinkIds.length === 0 && !draft.customDrink ? <span className="muted">还没点酒</span> : null}
-            </div>
-          </div>
-          <div className="pass-block">
-            <span className="pass-label">想玩</span>
-            <div className="chip-row">
-              {[
-                ...(data.games ?? []).filter((game) => draft.gameIds.includes(game.id)).map((game) => game.nameZh),
-                draft.customGame,
-              ]
-                .filter(Boolean)
-                .map((game) => (
-                  <span className="chip" key={game}>
-                    {game}
-                  </span>
-                ))}
-              {draft.gameIds.length === 0 && !draft.customGame ? <span className="muted">还没选游戏</span> : null}
-            </div>
-          </div>
-          {draft.note ? (
-            <div className="pass-block">
-              <span className="pass-label">留言</span>
-              <p style={{ margin: 0 }}>{draft.note}</p>
-            </div>
-          ) : null}
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-            <button className="btn" type="button" onClick={() => setPhase("party")}>
-              修改回复
+          </article>
+
+          <div className="ticket-foot">
+            <p className="ticket-saved">
+              <span aria-hidden="true">🔒</span>
+              你的回复已保存，随时可凭邀请码回来修改。
+            </p>
+            <button className="ticket-edit" type="button" onClick={() => setPhase("party")}>
+              ← 修改我的回复
             </button>
-            <button className="btn btn-ghost" type="button" onClick={() => void leave()}>
-              换一位朋友
-            </button>
           </div>
-        </section>
         </div>
       </main>
     );
@@ -457,7 +450,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
             <p>先挑个大家都有空的晚上，再决定喝什么、玩什么。</p>
             <div className="rsvp-pills">
               <span>2027年1月</span>
-              <span>鸡尾酒 & 桌游</span>
             </div>
           </div>
           <div className="rsvp-arch" aria-hidden="true">
