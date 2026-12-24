@@ -282,7 +282,7 @@ export function AdminApp() {
             <h2 className="display" style={{ marginTop: 16 }}>
               最想喝
             </h2>
-            {rankedDrinks.slice(0, 5).map((drink) => (
+            {rankedDrinks.map((drink) => (
               <div className="vibe" key={drink.id}>
                 <span>{drink.nameZh}</span>
                 <b>{drink.votes ?? 0}</b>
@@ -291,7 +291,7 @@ export function AdminApp() {
             <h2 className="display" style={{ marginTop: 16 }}>
               最想玩
             </h2>
-            {rankedGames.slice(0, 5).map((game) => (
+            {rankedGames.map((game) => (
               <div className="vibe" key={game.id}>
                 <span>{game.nameZh}</span>
                 <b>{game.votes ?? 0}</b>

@@ -274,6 +274,15 @@ button { cursor: pointer; }
   margin: 8px 0 4px;
 }
 
+.pass-title,
+.pass-subtitle { text-align: center; }
+
+.pass-kicker {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 .guest-name { word-break: keep-all; }
 
 .pass-title-line { display: block; }
@@ -438,6 +447,15 @@ button { cursor: pointer; }
   padding: 16px 28px;
 }
 
+.invite-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.invite-top-spacer { display: block; }
+
+.invite-event { justify-self: end; }
+
 .invite-top { border-bottom: 1px solid #e8dec9; }
 .invite-foot {
   border-top: 1px solid #e8dec9;
@@ -449,8 +467,10 @@ button { cursor: pointer; }
 .invite-brand {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin: 0;
+  text-align: center;
   font-family: var(--font-serif-sc), "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
   font-size: 1.35rem;
   font-weight: 700;
@@ -478,6 +498,7 @@ button { cursor: pointer; }
   color: #6d5348;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 .invite-event span {
   width: 7px;
@@ -647,6 +668,9 @@ button { cursor: pointer; }
 @media (max-width: 860px) {
   .invite-top,
   .invite-foot { padding: 14px 16px; }
+  .invite-brand { font-size: 1.05rem; gap: 6px; }
+  .invite-event { padding: 5px 8px; letter-spacing: 0.08em; font-size: 0.66rem; }
+  .invite-mark { width: 28px; height: 28px; }
   .invite-hero {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -696,4 +720,349 @@ button { cursor: pointer; }
   .gate-door,
   .gate-glow { transition: none; }
   .gate-scene.open .gate-door { transform: none; opacity: 0.35; }
+}
+
+.rsvp-page {
+  min-height: 100dvh;
+  color: #3a241c;
+  background-color: #fbf6ec;
+  background-image: radial-gradient(rgba(169, 58, 40, 0.08) 0.7px, transparent 0.8px);
+  background-size: 14px 14px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", var(--font-noto), "Noto Sans SC", sans-serif;
+}
+
+.rsvp-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 18px 28px 48px;
+}
+
+.rsvp-back {
+  display: inline-flex;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a93a28;
+  font-weight: 700;
+}
+
+.rsvp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 340px);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #efd2c4;
+  border-radius: 28px;
+  background: #f6d7c8;
+}
+
+.rsvp-hero-copy {
+  padding: 28px 28px 26px;
+}
+
+.rsvp-hero h1 {
+  margin: 0;
+  color: #3a241c;
+  font-family: var(--font-serif-sc), "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.rsvp-hero-copy > p:not(.invite-eyebrow) {
+  margin: 10px 0 0;
+  color: #5c433c;
+  line-height: 1.6;
+}
+
+.rsvp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rsvp-pills span {
+  border: 1px solid rgba(58, 36, 28, 0.16);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: rgba(255, 253, 249, 0.72);
+  font-size: 0.86rem;
+}
+
+.rsvp-arch {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.rsvp-arch .gate-scene {
+  position: absolute;
+  right: -18px;
+  bottom: -36px;
+  width: 320px;
+}
+
+.rsvp-arch .gate-scene svg { width: 100%; }
+.rsvp-arch .gate-scene figcaption { display: none; }
+
+.rsvp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.rsvp-card,
+.rsvp-summary {
+  border: 1px solid #eadfce;
+  border-radius: 24px;
+  background: #fffdf9;
+  box-shadow: 0 10px 24px rgba(90, 52, 36, 0.05);
+}
+
+.rsvp-card { padding: 18px; margin-bottom: 16px; }
+
+.rsvp-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rsvp-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #a93a28;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.rsvp-kicker span,
+.rsvp-summary-kicker span {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f6d7c8;
+  letter-spacing: 0;
+}
+
+.rsvp-kicker.sage { color: #4f7a5c; }
+.rsvp-kicker.sage span { background: #e1e9d7; }
+
+.rsvp-card h2,
+.rsvp-summary h2 {
+  margin: 6px 0 0;
+  font-size: 1.35rem;
+}
+
+.rsvp-card-head p:last-child,
+.rsvp-card > p {
+  margin: 4px 0 0;
+  color: #8a6a62;
+  font-size: 0.9rem;
+}
+
+.rsvp-count {
+  flex: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #f6efe6;
+  color: #6d5348;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rsvp-subhead {
+  margin: 16px 0 8px;
+  color: #6d5348;
+  font-size: 0.92rem;
+}
+
+.rsvp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rsvp-choice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #eadfce;
+  border-radius: 16px;
+  background: #fffdf9;
+  text-align: left;
+  color: inherit;
+}
+
+.rsvp-choice.on {
+  border-color: #a93a28;
+  background: #fff6f1;
+}
+
+.rsvp-date {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: #a93a28;
+  color: #fffdf9;
+  line-height: 1;
+}
+
+.rsvp-date small { font-size: 0.62rem; letter-spacing: 0.08em; }
+.rsvp-date b { font-size: 1.05rem; }
+
+.rsvp-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+}
+
+.rsvp-icon.sage { background: #e1e9d7; }
+.rsvp-icon svg { width: 52px; height: 52px; }
+
+.rsvp-choice-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.rsvp-choice-copy b { font-size: 0.98rem; }
+.rsvp-choice-copy span {
+  color: #8a6a62;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.rsvp-check {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #d9cbb8;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.78rem;
+  background: #fff;
+}
+
+.rsvp-choice.on .rsvp-check {
+  border-color: #a93a28;
+  background: #a93a28;
+}
+
+.rsvp-summary {
+  position: sticky;
+  top: 16px;
+  padding: 18px 16px 16px;
+}
+
+.rsvp-summary-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #a93a28;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.rsvp-summary dl { margin: 14px 0 0; }
+.rsvp-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #eadfce;
+  font-size: 0.9rem;
+}
+.rsvp-summary dt { color: #8a6a62; }
+.rsvp-summary dd { margin: 0; text-align: right; font-weight: 700; }
+
+.rsvp-status {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.rsvp-status button {
+  border: 1px solid #eadfce;
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #3a241c;
+  font-weight: 700;
+}
+
+.rsvp-status button.on {
+  border-color: #4f7a5c;
+  background: #eef6f0;
+}
+
+.rsvp-submit {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #3a241c;
+  color: #fffdf9;
+  font-weight: 800;
+}
+
+.rsvp-submit:disabled { opacity: 0.7; }
+
+.rsvp-summary-note {
+  margin: 8px 0 0;
+  color: #8a6a62;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.rsvp-page .pass { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .rsvp-shell { padding: 14px 16px 36px; }
+  .rsvp-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .rsvp-hero-copy { width: 100%; padding: 22px 16px 8px; }
+  .rsvp-pills { justify-content: center; }
+  .rsvp-arch {
+    width: min(100%, 280px);
+    min-height: 210px;
+    margin: 0 auto;
+  }
+  .rsvp-arch .gate-scene {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+  }
+  .rsvp-body { grid-template-columns: 1fr; }
+  .rsvp-grid { grid-template-columns: 1fr; }
+  .rsvp-summary { position: static; width: 100%; }
+  .rsvp-back { display: flex; width: fit-content; margin-inline: auto; }
+  .rsvp-page .pass { margin-inline: auto; }
 }

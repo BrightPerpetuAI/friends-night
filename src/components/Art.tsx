@@ -30,13 +30,21 @@ export function DrinkArt({ kind }: ArtProps) {
       return <Glass liquid="#f3d48a" garnish="#e07a5f" />;
     case "mocktail":
       return <Glass liquid="#f7c1d4" garnish="#7dae8e" />;
+    case "pepsi":
+      return <Glass liquid="#3d5c99" garnish="#c4514a" />;
+    case "ginger":
+      return <Glass liquid="#e7c56a" garnish="#8eaa78" />;
+    case "genki":
+      return <Glass liquid="#f4d7e4" garnish="#e7a0b8" />;
+    case "c100":
+      return <Glass liquid="#f0d36a" garnish="#e2b15a" />;
     default:
       return <Glass liquid="#f6c7b4" />;
   }
 }
 
 export function GameArt({ kind }: ArtProps) {
-  if (kind === "poker" || kind === "uno" || kind === "codenames") {
+  if (kind === "poker" || kind === "uno" || kind === "codenames" || kind === "boom") {
     return (
       <svg viewBox="0 0 72 72" width="52" height="52" aria-hidden="true">
         <rect x="16" y="14" width="28" height="40" rx="5" fill="#fff" stroke="#e7c2b2" transform="rotate(-12 30 34)" />
@@ -45,7 +53,7 @@ export function GameArt({ kind }: ArtProps) {
       </svg>
     );
   }
-  if (kind === "chess" || kind === "xiangqi") {
+  if (kind === "chess" || kind === "xiangqi" || kind === "checkers" || kind === "gomoku" || kind === "flight") {
     return (
       <svg viewBox="0 0 72 72" width="52" height="52" aria-hidden="true">
         <rect x="14" y="14" width="44" height="44" rx="8" fill="#f6e2c8" />

@@ -34,7 +34,7 @@ const serifSc = Noto_Serif_SC({
 });
 
 export const metadata: Metadata = {
-  title: "暖居邀请函",
+  title: "LMY搬家啦！",
   description: "一封需要专属钥匙才能拆开的派对邀请函。",
 };
 
@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <head>
-        <meta property="og:title" content="暖居邀请函" />
+        <meta property="og:title" content="LMY搬家啦！" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />

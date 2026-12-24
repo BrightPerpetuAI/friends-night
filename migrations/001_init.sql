@@ -117,15 +117,23 @@ insert into event_drinks (id, event_id, name_zh, name_en, blurb, art, sort_order
   ('drink_negroni', 'evt_housewarming', '尼格罗尼', 'Negroni', '苦甜平衡，适合认真的牌局', 'negroni', 5),
   ('drink_aperol', 'evt_housewarming', '阿佩罗橙光', 'Aperol Spritz', '橙色气泡，拍照也好看', 'aperol', 6),
   ('drink_ume', 'evt_housewarming', '梅酒高球', 'Umeshu Highball', '梅子香，轻松不抢戏', 'ume', 7),
-  ('drink_mock', 'evt_housewarming', '无酒精特调', 'Mocktail', '不想喝酒也完全可以，一样可爱', 'mocktail', 8);
+  ('drink_mock', 'evt_housewarming', '无酒精特调', 'Mocktail', '不想喝酒也完全可以，一样可爱', 'mocktail', 8),
+  ('drink_pepsi', 'evt_housewarming', '百事可乐', 'Pepsi', '冰镇气泡', 'pepsi', 9),
+  ('drink_canada', 'evt_housewarming', 'Canada Dry', 'Ginger Ale', '清爽姜汁汽水', 'ginger', 10),
+  ('drink_genki', 'evt_housewarming', '元气森林', 'Genki Forest', '无糖气泡水', 'genki', 11),
+  ('drink_c100', 'evt_housewarming', '水溶C', '水溶C100', '维C柠檬果汁', 'c100', 12);
 
 insert into event_games (id, event_id, name_zh, name_en, blurb, art, sort_order) values
-  ('game_poker', 'evt_housewarming', '德州扑克', 'Texas Hold''em', '小筹码、大表情', 'poker', 1),
-  ('game_chess', 'evt_housewarming', '国际象棋', 'Chess', '安静对坐，杀招很温柔', 'chess', 2),
-  ('game_xiangqi', 'evt_housewarming', '中国象棋', 'Xiangqi', '楚河汉界，老朋友局', 'xiangqi', 3),
-  ('game_catan', 'evt_housewarming', '卡坦岛', 'Catan', '换羊毛，也换八卦', 'catan', 4),
-  ('game_code', 'evt_housewarming', '行动代号', 'Codenames', '一个词，全场尖叫', 'codenames', 5),
-  ('game_uno', 'evt_housewarming', 'UNO / 炸弹猫', 'UNO', '轻松开局，笑声收尾', 'uno', 6);
+  ('game_cards', 'evt_housewarming', '扑克', 'Poker', '经典纸牌', 'poker', 1),
+  ('game_checkers', 'evt_housewarming', '跳棋', 'Checkers', '跳来跳去', 'checkers', 2),
+  ('game_xiangqi', 'evt_housewarming', '象棋', 'Xiangqi', '楚河汉界', 'xiangqi', 3),
+  ('game_flight', 'evt_housewarming', '飞行棋', 'Aeroplane Chess', '掷骰起飞', 'flight', 4),
+  ('game_gomoku', 'evt_housewarming', '五子棋', 'Gomoku', '五子连珠', 'gomoku', 5),
+  ('game_draw', 'evt_housewarming', '你画我猜', 'Pictionary', '画出来就懂', 'draw', 6),
+  ('game_charades', 'evt_housewarming', '鸡同鸭讲', 'Charades', '比划猜词', 'charades', 7),
+  ('game_boom', 'evt_housewarming', '爆炸猫', 'Exploding Kittens', '小心爆炸', 'boom', 8),
+  ('game_turtle', 'evt_housewarming', '海龟汤', 'Turtle Soup', '提问推理', 'turtle', 9),
+  ('game_other', 'evt_housewarming', '其他', 'Other', '想玩别的可以写下来', 'other', 10);
 
 insert into guests (id, display_name, invite_code, is_demo) values
   ('guest_demo_orange', '演示嘉宾·小橘', 'HOME-Q4KM', true),
