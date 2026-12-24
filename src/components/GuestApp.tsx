@@ -148,7 +148,11 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
       animated && !prefersReducedMotion()
         ? new Promise((resolve) => setTimeout(resolve, 1050))
         : Promise.resolve();
-    const [ok] = await Promise.all([loadGuest(), reveal]);
+    const loaded = loadGuest().then(async (ok) => {
+      if (ok) await loadVibes();
+      return ok;
+    });
+    const [ok] = await Promise.all([loaded, reveal]);
     if (!ok) {
       setPhase("gate");
       setError("邀请函暂时打不开，请再试一次");
@@ -159,7 +163,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     }
     const guest = await fetch("/api/guest", { cache: "no-store" }).then((res) => res.json() as Promise<GuestPayload>);
     setPhase(guest.rsvp?.status ? "saved" : "party");
-    if (guest.rsvp?.status) await loadVibes();
   }
 
   useEffect(() => {
@@ -308,8 +311,8 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     );
   }
 
-  if (phase === "saved") {
-    return (
+  if (phase === "saved" || (phase === "opening" && Boolean(data.rsvp?.status))) {
+    const pass = (
       <main className="shell lounge">
         <Confetti fire={confetti} />
         <section className="paper hero-card pass">
@@ -431,6 +434,15 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
         </section>
       </main>
     );
+    if (phase === "opening") {
+      return (
+        <>
+          {pass}
+          <Doorway mode="opening">{gatePlaque}</Doorway>
+        </>
+      );
+    }
+    return pass;
   }
 
   const party = (
