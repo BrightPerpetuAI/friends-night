@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Noto_Sans_SC, Nunito, ZCOOL_KuaiLe } from "next/font/google";
+import { IBM_Plex_Mono, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import "./globals.css";
 
-const nunito = Nunito({
-  variable: "--font-body",
+const serif = Noto_Serif_SC({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  weight: ["500", "600", "700"],
 });
 
-const noto = Noto_Sans_SC({
-  variable: "--font-noto",
+const sans = Noto_Sans_SC({
+  variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
 });
 
-const kuaiLe = ZCOOL_KuaiLe({
-  variable: "--font-display",
+const mono = IBM_Plex_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function RootLayout({
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
       </head>
-      <body className={`${nunito.variable} ${noto.variable} ${kuaiLe.variable}`}>{children}</body>
+      <body className={`${serif.variable} ${sans.variable} ${mono.variable}`}>{children}</body>
     </html>
   );
 }

@@ -102,11 +102,12 @@ insert into events (
 );
 
 insert into event_slots (id, event_id, label, detail, starts_at, sort_order) values
-  ('slot_jan3_eve', 'evt_housewarming', '1.3 周日晚上', '2027年1月3日 · 晚上', '2027-01-03T11:00:00Z', 1),
-  ('slot_jan8_eve', 'evt_housewarming', '1.8 周五晚上', '2027年1月8日 · 晚上', '2027-01-08T11:00:00Z', 2),
-  ('slot_jan10_eve', 'evt_housewarming', '1.10 周日晚上', '2027年1月10日 · 晚上', '2027-01-10T11:00:00Z', 3),
-  ('slot_jan15_eve', 'evt_housewarming', '1.15 周五晚上', '2027年1月15日 · 晚上', '2027-01-15T11:00:00Z', 4),
-  ('slot_jan17_eve', 'evt_housewarming', '1.17 周日晚上', '2027年1月17日 · 晚上', '2027-01-17T11:00:00Z', 5);
+  ('slot_jan1_eve', 'evt_housewarming', '1.1 周五晚上', '2027年1月1日 · 晚上', '2027-01-01T11:00:00Z', 1),
+  ('slot_jan3_eve', 'evt_housewarming', '1.3 周日晚上', '2027年1月3日 · 晚上', '2027-01-03T11:00:00Z', 2),
+  ('slot_jan8_eve', 'evt_housewarming', '1.8 周五晚上', '2027年1月8日 · 晚上', '2027-01-08T11:00:00Z', 3),
+  ('slot_jan10_eve', 'evt_housewarming', '1.10 周日晚上', '2027年1月10日 · 晚上', '2027-01-10T11:00:00Z', 4),
+  ('slot_jan15_eve', 'evt_housewarming', '1.15 周五晚上', '2027年1月15日 · 晚上', '2027-01-15T11:00:00Z', 5),
+  ('slot_jan17_eve', 'evt_housewarming', '1.17 周日晚上', '2027年1月17日 · 晚上', '2027-01-17T11:00:00Z', 6);
 
 insert into event_drinks (id, event_id, name_zh, name_en, blurb, art, sort_order) values
   ('drink_mojito', 'evt_housewarming', '莫吉托', 'Mojito', '薄荷、青柠、气泡，像打开一扇窗', 'mojito', 1),

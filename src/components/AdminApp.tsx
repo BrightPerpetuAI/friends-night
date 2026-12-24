@@ -143,7 +143,7 @@ export function AdminApp() {
   if (!authed) {
     return (
       <main className="gate-wrap">
-        <section className="paper envelope">
+        <section className="plaque">
           <p className="chip" style={{ display: "inline-block" }}>
             Host only
           </p>
@@ -195,7 +195,7 @@ export function AdminApp() {
   }
 
   return (
-    <main className="shell">
+    <main className="shell shell-wide">
       <section className="paper hero-card">
         <p className="chip" style={{ display: "inline-block" }}>
           明义&apos;s host desk
@@ -307,7 +307,7 @@ export function AdminApp() {
                   {guest.isDemo ? " · 演示" : ""}
                 </b>
                 <div className="muted">
-                  {statusText(guest.status)} · {guest.inviteCode}
+                  {statusText(guest.status)} · <span className="mono">{guest.inviteCode}</span>
                 </div>
                 <div>
                   时段：
@@ -425,7 +425,7 @@ export function AdminApp() {
                 {guest.isDemo ? <span className="chip" style={{ justifySelf: "start" }}>演示嘉宾，可删除</span> : null}
               </div>
               <p style={{ margin: "8px 0" }}>
-                永久邀请码 <b>{guest.inviteCode}</b>
+                永久邀请码 <b className="mono">{guest.inviteCode}</b>
               </p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <button className="mini" type="button" onClick={() => void copy(guest.inviteCode, "邀请码")}>
