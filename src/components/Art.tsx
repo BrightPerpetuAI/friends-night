@@ -55,14 +55,6 @@ export function GameArt({ kind }: ArtProps) {
       </svg>
     );
   }
-  if (kind === "mahjong") {
-    return (
-      <svg viewBox="0 0 72 72" width="52" height="52" aria-hidden="true">
-        <rect x="20" y="12" width="32" height="46" rx="6" fill="#fff" stroke="#7dae8e" strokeWidth="2" />
-        <text x="36" y="42" textAnchor="middle" fontSize="18" fill="#4f8a68">中</text>
-      </svg>
-    );
-  }
   if (kind === "catan") {
     return (
       <svg viewBox="0 0 72 72" width="52" height="52" aria-hidden="true">

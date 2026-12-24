@@ -212,7 +212,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
           <h1 className="display" style={{ fontSize: "2.4rem", margin: "10px 0 6px" }}>
             拆开这封邀请函
           </h1>
-          <p className="muted">输入你的专属邀请码，或打开朋友发给你的链接。</p>
+          <p className="muted">输入你的专属邀请码。</p>
           <form
             onSubmit={(event) => {
               event.preventDefault();

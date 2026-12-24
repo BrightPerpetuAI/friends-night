@@ -96,17 +96,17 @@ insert into events (
   'Housewarming Party',
   '喝酒 & 玩桌游',
   '新家地址会在你回复后悄悄告诉你 · Address after you RSVP',
-  '舒服就好，带上你的幸运牌 · Come cozy',
-  'Lucien 刚搬进新家，想请你来喝一杯、开一局。鸡尾酒可以点，棋牌可以吵，沙发可以瘫。',
+  '舒服就好，带上桌游如果有的话 · Come cozy',
+  '明义 刚搬进新家，想请你来喝一杯、开一局。鸡尾酒可以点，棋牌可以吵，沙发可以瘫。',
   true
 );
 
 insert into event_slots (id, event_id, label, detail, starts_at, sort_order) values
-  ('slot_jan2_pm', 'evt_housewarming', '周六午后', '1月2日 · 14:00–17:00 · Sat afternoon', '2027-01-02T06:00:00Z', 1),
-  ('slot_jan2_eve', 'evt_housewarming', '周六夜晚', '1月2日 · 19:00–深夜 · Sat night', '2027-01-02T11:00:00Z', 2),
-  ('slot_jan3_pm', 'evt_housewarming', '周日午后', '1月3日 · 15:00–18:00 · Sun afternoon', '2027-01-03T07:00:00Z', 3),
-  ('slot_jan9_eve', 'evt_housewarming', '周六夜晚', '1月9日 · 19:00–深夜 · Sat night', '2027-01-09T11:00:00Z', 4),
-  ('slot_jan10_pm', 'evt_housewarming', '周日午后', '1月10日 · 14:30–17:30 · Sun afternoon', '2027-01-10T06:30:00Z', 5);
+  ('slot_jan3_eve', 'evt_housewarming', '1.3 周日晚上', '2027年1月3日 · 晚上', '2027-01-03T11:00:00Z', 1),
+  ('slot_jan8_eve', 'evt_housewarming', '1.8 周五晚上', '2027年1月8日 · 晚上', '2027-01-08T11:00:00Z', 2),
+  ('slot_jan10_eve', 'evt_housewarming', '1.10 周日晚上', '2027年1月10日 · 晚上', '2027-01-10T11:00:00Z', 3),
+  ('slot_jan15_eve', 'evt_housewarming', '1.15 周五晚上', '2027年1月15日 · 晚上', '2027-01-15T11:00:00Z', 4),
+  ('slot_jan17_eve', 'evt_housewarming', '1.17 周日晚上', '2027年1月17日 · 晚上', '2027-01-17T11:00:00Z', 5);
 
 insert into event_drinks (id, event_id, name_zh, name_en, blurb, art, sort_order) values
   ('drink_mojito', 'evt_housewarming', '莫吉托', 'Mojito', '薄荷、青柠、气泡，像打开一扇窗', 'mojito', 1),
@@ -124,9 +124,7 @@ insert into event_games (id, event_id, name_zh, name_en, blurb, art, sort_order)
   ('game_xiangqi', 'evt_housewarming', '中国象棋', 'Xiangqi', '楚河汉界，老朋友局', 'xiangqi', 3),
   ('game_catan', 'evt_housewarming', '卡坦岛', 'Catan', '换羊毛，也换八卦', 'catan', 4),
   ('game_code', 'evt_housewarming', '行动代号', 'Codenames', '一个词，全场尖叫', 'codenames', 5),
-  ('game_avalon', 'evt_housewarming', '阿瓦隆 / 狼人杀', 'Avalon', '谁是好人，先喝一口再猜', 'avalon', 6),
-  ('game_uno', 'evt_housewarming', 'UNO / 炸弹猫', 'UNO', '轻松开局，笑声收尾', 'uno', 7),
-  ('game_mahjong', 'evt_housewarming', '麻将', 'Mahjong', '哗啦一声，新家就热闹了', 'mahjong', 8);
+  ('game_uno', 'evt_housewarming', 'UNO / 炸弹猫', 'UNO', '轻松开局，笑声收尾', 'uno', 6);
 
 insert into guests (id, display_name, invite_code, is_demo) values
   ('guest_demo_orange', '演示嘉宾·小橘', 'HOME-Q4KM', true),

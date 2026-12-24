@@ -81,7 +81,7 @@ export function AdminApp() {
 
   function wechatMessage(guest: Guest): string {
     const title = data?.event?.title ?? "暖居派对";
-    return `嗨 ${guest.name}！\nLucien 邀请你来参加 ${title} 🏠🍸\n主题：喝酒 & 玩桌游\n\n你的专属邀请码：${guest.inviteCode}\n点这里打开邀请函：${inviteLink(guest.inviteCode)}\n\n期待和你一起碰杯、开一局！`;
+    return `嗨 ${guest.name}！\n明义 邀请你来参加 ${title} 🏠🍸\n主题：喝酒 & 玩桌游\n\n你的专属邀请码：${guest.inviteCode}\n点这里打开邀请函：${inviteLink(guest.inviteCode)}\n\n期待和你一起碰杯、开一局！`;
   }
 
   async function loadOverview(nextEventId?: string) {
@@ -198,7 +198,7 @@ export function AdminApp() {
     <main className="shell">
       <section className="paper hero-card">
         <p className="chip" style={{ display: "inline-block" }}>
-          Lucien&apos;s host desk
+          明义&apos;s host desk
         </p>
         <h1 className="display" style={{ fontSize: "2.2rem", margin: "8px 0" }}>
           派对后台
