@@ -134,12 +134,3 @@ insert into event_games (id, event_id, name_zh, name_en, blurb, art, sort_order)
   ('game_boom', 'evt_housewarming', '爆炸猫', 'Exploding Kittens', '小心爆炸', 'boom', 8),
   ('game_turtle', 'evt_housewarming', '海龟汤', 'Turtle Soup', '提问推理', 'turtle', 9),
   ('game_other', 'evt_housewarming', '其他', 'Other', '想玩别的可以写下来', 'other', 10);
-
-insert into guests (id, display_name, invite_code, is_demo) values
-  ('guest_dodo0115', 'DoDo0115', 'DoDo0115', false),
-  ('guest_juju0621', 'JuJu0621', 'JuJu0621', false),
-  ('guest_yifei', 'YiFei', 'YiFei', false),
-  ('guest_dandan', 'DanDan', 'DanDan', false),
-  ('guest_syang', 'SYang', 'SYang', false),
-  ('guest_kuku', 'KuKu', 'KuKu', false),
-  ('guest_ruoyan', 'RuoYan', 'RuoYan', false);

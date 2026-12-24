@@ -344,7 +344,7 @@ export function AdminApp() {
       {tab === "guests" ? (
         <section className="paper section">
           <h2 className="display">添加朋友</h2>
-          <p className="muted">每位朋友只会生成一次永久邀请码，之后不会变。</p>
+          <p className="muted">添加朋友后会生成随机永久邀请码，可复制邀请码或邀请链接。之后不会变。</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <input
               className="field"

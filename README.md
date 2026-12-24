@@ -7,7 +7,7 @@ env -u DATABASE_URL HOST_PASSCODE="$HOST_PASSCODE" npm run dev
 
 本地没有 `DATABASE_URL` 时，数据存在 `.pglite/`。发布后的应用使用平台提供的 Postgres。
 
-每位朋友的名字就是自己的邀请码，输入时大小写和空格都可以。主办人仍可在后台添加或删除朋友。邀请码只在主办人登录后显示。
+主办人在后台添加朋友后，系统会生成随机永久邀请码和邀请链接。邀请码只在主办人登录后显示。
 
 ## 主办人口令
 
