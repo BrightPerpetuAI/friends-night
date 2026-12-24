@@ -257,6 +257,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
             拆开这封邀请函
           </h1>
           <p className="muted">输入你的专属邀请码。</p>
+          <p className="house-note">别带礼物，可以带零食饮料 & 桌游</p>
           <form
             onSubmit={(event) => {
               event.preventDefault();
