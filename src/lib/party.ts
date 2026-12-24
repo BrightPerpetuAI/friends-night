@@ -181,7 +181,7 @@ export async function findGuestByCode(compactCode: string): Promise<{
 } | null> {
   if (compactCode.length < 4 || compactCode.length > 32) return null;
   const rows = await sql<{ id: string; display_name: string; invite_code: string }>(
-    "select id, display_name, invite_code from guests where replace(invite_code, '-', '') = $1",
+    "select id, display_name, invite_code from guests where upper(replace(invite_code, '-', '')) = $1",
     [compactCode],
   );
   if (!rows[0]) return null;

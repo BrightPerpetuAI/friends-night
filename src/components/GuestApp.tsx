@@ -273,8 +273,8 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                   className="invite-input"
                   value={code}
                   onChange={(event) => setCode(event.target.value)}
-                  placeholder="输入邀请码"
-                  autoCapitalize="characters"
+                  placeholder="输入你的专属邀请码"
+                  autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
                   aria-label="邀请码"

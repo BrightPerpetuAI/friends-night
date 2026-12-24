@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 export function normalizeInviteCode(raw: string): string {
-  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
 export function formatInviteCode(compact: string): string {

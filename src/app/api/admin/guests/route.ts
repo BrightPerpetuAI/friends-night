@@ -13,7 +13,7 @@ async function uniqueCode(): Promise<string> {
     const code = generateInviteCode();
     const compact = normalizeInviteCode(code);
     const existing = await sql<{ id: string }>(
-      "select id from guests where replace(invite_code, '-', '') = $1",
+      "select id from guests where upper(replace(invite_code, '-', '')) = $1",
       [compact],
     );
     if (!existing[0]) return code;

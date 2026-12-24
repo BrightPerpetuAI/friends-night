@@ -136,6 +136,10 @@ insert into event_games (id, event_id, name_zh, name_en, blurb, art, sort_order)
   ('game_other', 'evt_housewarming', '其他', 'Other', '想玩别的可以写下来', 'other', 10);
 
 insert into guests (id, display_name, invite_code, is_demo) values
-  ('guest_demo_orange', '演示嘉宾·小橘', 'HOME-Q4KM', true),
-  ('guest_demo_chess', '演示嘉宾·棋棋', 'HOME-W8NP', true),
-  ('guest_demo_luck', '演示嘉宾·阿乐', 'HOME-T3YR', true);
+  ('guest_dodo0115', 'DoDo0115', 'DoDo0115', false),
+  ('guest_juju0621', 'JuJu0621', 'JuJu0621', false),
+  ('guest_yifei', 'YiFei', 'YiFei', false),
+  ('guest_dandan', 'DanDan', 'DanDan', false),
+  ('guest_syang', 'SYang', 'SYang', false),
+  ('guest_kuku', 'KuKu', 'KuKu', false),
+  ('guest_ruoyan', 'RuoYan', 'RuoYan', false);
