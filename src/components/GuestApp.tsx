@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CocktailPair, DrinkArt, GameArt, HouseKey, SlotArt } from "@/components/Art";
+import { CocktailPair, DrinkArt, GameArt, SlotArt } from "@/components/Art";
+import { GateScene } from "@/components/GateScene";
 import { Confetti } from "@/components/Confetti";
 
 type Slot = { id: string; label: string; detail: string };
@@ -88,7 +89,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
   async function unlock(nextCode: string, animated: boolean) {
     setBusy(true);
     setError("");
-    if (animated) setPhase("opening");
     const response = await fetch("/api/unlock", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -101,7 +101,12 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
       setError(payload.error || "这枚钥匙对不上哦");
       return;
     }
-    if (animated) await new Promise((resolve) => setTimeout(resolve, 900));
+    const reduceMotion =
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animated && !reduceMotion) {
+      setPhase("opening");
+      await Promise.all([loadGuest(), new Promise((resolve) => setTimeout(resolve, 650))]);
+    }
     const ok = await loadGuest();
     setBusy(false);
     if (!ok) {
@@ -183,64 +188,85 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     document.title = "暖居邀请函";
   }
 
-  if (phase === "boot" || phase === "opening") {
+  if (phase === "boot" || phase === "gate" || phase === "opening" || !data) {
+    const doorOpen = phase === "opening";
     return (
-      <main className="gate-wrap">
-        <section className={`paper envelope ${phase === "opening" ? "open" : ""}`}>
-          <div className="seal">
-            <HouseKey />
-          </div>
-          <p className="display" style={{ fontSize: "2rem", margin: "8px 0" }}>
-            {phase === "opening" ? "钥匙转了一下…" : "正在找你的邀请函"}
+      <main className="invite-gate">
+        <header className="invite-top">
+          <p className="invite-brand">
+            <span className="invite-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path d="M4 11.5 12 5l8 6.5V20H4z" fill="none" stroke="#fff" strokeWidth="1.8" />
+                <path d="M10 20v-5h4v5" fill="none" stroke="#fff" strokeWidth="1.8" />
+              </svg>
+            </span>
+            明义的暖居.
           </p>
-          <p className="muted">A little key, a little party.</p>
-        </section>
-      </main>
-    );
-  }
+          <p className="invite-event">
+            <span aria-hidden="true" />
+            EVENT 001
+          </p>
+        </header>
 
-  if (phase === "gate" || !data) {
-    return (
-      <main className="gate-wrap">
-        <section className="paper envelope">
-          <div className="seal">
-            <HouseKey />
-          </div>
-          <p className="chip" style={{ display: "inline-block" }}>
-            VIP House Key
-          </p>
-          <h1 className="display" style={{ fontSize: "2.4rem", margin: "10px 0 6px" }}>
-            拆开这封邀请函
-          </h1>
-          <p className="muted">输入你的专属邀请码。</p>
-          <p className="house-note">别带礼物，可以带零食饮料 & 桌游</p>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void unlock(code, true);
-            }}
-          >
-            <input
-              className="code-input"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              placeholder="HOME-XXXX"
-              autoCapitalize="characters"
-              autoCorrect="off"
-              spellCheck={false}
-              aria-label="邀请码"
-            />
-            <div style={{ marginTop: 16 }}>
-              <button className="btn" type="submit" disabled={busy || !code.trim()}>
-                {busy ? "正在开门…" : "用钥匙开门"}
-              </button>
+        <div className="invite-hero">
+          <section className="invite-copy">
+            <p className="invite-eyebrow">— YOU&apos;RE INVITED</p>
+            <h1 className="invite-title">
+              <span>House</span>
+              <em>Warming!</em>
+            </h1>
+            <div className="invite-tags">
+              <span className="invite-tag peach">暖房派对</span>
+              <span className="invite-tag sage">鸡尾酒 & 桌游</span>
             </div>
-          </form>
-          {error ? <p className="error">{error}</p> : null}
-          <Link className="host-link" href="/admin">
-            主办人入口
-          </Link>
-        </section>
+            <p className="invite-intro">
+              明义的新家刚刚安顿好，就差你们来热闹一下！
+              <br />
+              一起喝点好喝的，再来几局桌游。
+            </p>
+            <p className="house-note">别带礼物，可以带零食饮料 & 桌游</p>
+            <form
+              className="invite-card"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void unlock(code, true);
+              }}
+            >
+              <p className="invite-card-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <circle cx="8" cy="12" r="3.2" fill="none" stroke="#a93a28" strokeWidth="1.8" />
+                  <path d="M11 12h9M17 12v3M20 12v2" fill="none" stroke="#a93a28" strokeWidth="1.8" />
+                </svg>
+                你的专属邀请码
+              </p>
+              <div className="invite-row">
+                <input
+                  className="invite-input"
+                  value={code}
+                  onChange={(event) => setCode(event.target.value)}
+                  placeholder="输入邀请码"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  aria-label="邀请码"
+                />
+                <button className="invite-cta" type="submit" disabled={busy || doorOpen || !code.trim()}>
+                  {busy || doorOpen ? "正在开门…" : "开门进来 →"}
+                </button>
+              </div>
+              {error ? <p className="error">{error}</p> : null}
+              <Link className="host-link" href="/admin">
+                主办人入口
+              </Link>
+            </form>
+          </section>
+          <GateScene open={doorOpen} />
+        </div>
+
+        <footer className="invite-foot">
+          <p>♡ Made for friends, with love.</p>
+          <p>🔒 好友限定 · BY INVITE ONLY</p>
+        </footer>
       </main>
     );
   }
