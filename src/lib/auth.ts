@@ -113,8 +113,6 @@ export async function readHostSession(): Promise<HostSession | null> {
   return { role: "host" };
 }
 
-const HOST_FALLBACK_SHA256 = "5b49918107347e618e9f0038840fe7b40a716745b73eb0b86dd05db692f34c4d";
-
 function hostDigest(value: string): Buffer {
   return createHash("sha256").update(value.trim().toLowerCase()).digest();
 }
@@ -127,19 +125,18 @@ function digestMatches(left: Buffer, right: Buffer): boolean {
   return timingSafeEqual(left, right);
 }
 
+function configuredHostPasscode(): string {
+  return process.env.HOST_PASSCODE?.trim() ?? "";
+}
+
 export function hostPasscodeConfigured(): boolean {
-  return true;
+  return configuredHostPasscode() !== "";
 }
 
 export function hostPasscodeMatches(input: string): boolean {
-  const got = hostDigest(input);
-  const fallback = Buffer.from(HOST_FALLBACK_SHA256, "hex");
-  let matched = digestMatches(got, fallback);
-  const expected = process.env.HOST_PASSCODE?.trim() ?? "";
-  if (expected) {
-    matched = digestMatches(got, hostDigest(expected)) || matched;
-  }
-  return matched;
+  const expected = configuredHostPasscode();
+  if (!expected) return false;
+  return digestMatches(hostDigest(input), hostDigest(expected));
 }
 
 export function rejectCrossSite(request: Request): Response | null {
