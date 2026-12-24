@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { requireHost } from "@/lib/admin";
+import { rejectUnsupportedAdminMethod, requireHost } from "@/lib/admin";
 import { rejectCrossSite } from "@/lib/auth";
 import { clip } from "@/lib/codes";
 import { sql } from "@/lib/db";
@@ -34,6 +34,10 @@ function nextWeekendSlots(): { label: string; detail: string; startsAt: string }
     }
   }
   return slots;
+}
+
+export async function GET() {
+  return rejectUnsupportedAdminMethod();
 }
 
 export async function POST(request: Request) {

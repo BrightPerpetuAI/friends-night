@@ -18,16 +18,23 @@
 
 * { box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html, body {
   margin: 0;
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   color: var(--ink);
   background:
     radial-gradient(circle at 12% 8%, rgba(242, 204, 143, 0.55), transparent 28%),
     radial-gradient(circle at 88% 0%, rgba(246, 199, 180, 0.5), transparent 26%),
     radial-gradient(circle at 80% 90%, rgba(125, 174, 142, 0.22), transparent 30%),
     var(--cream);
-  font-family: var(--font-body), "Noto Sans SC", sans-serif;
+  font-family: var(--font-noto), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 button, input, textarea { font: inherit; }
@@ -48,7 +55,7 @@ button { cursor: pointer; }
 }
 
 .display {
-  font-family: var(--font-display), "ZCOOL KuaiLe", cursive;
+  font-family: var(--font-display), "ZCOOL KuaiLe", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   letter-spacing: 0.02em;
 }
 
@@ -419,7 +426,7 @@ button { cursor: pointer; }
   background-color: #fbf6ec;
   background-image: radial-gradient(rgba(169, 58, 40, 0.08) 0.7px, transparent 0.8px);
   background-size: 14px 14px;
-  font-family: var(--font-noto), "Noto Sans SC", sans-serif;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", var(--font-noto), "Noto Sans SC", sans-serif;
 }
 
 .invite-top,
@@ -444,7 +451,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-family: var(--font-serif-sc), "Noto Serif SC", serif;
+  font-family: var(--font-serif-sc), "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -642,15 +649,47 @@ button { cursor: pointer; }
   .invite-foot { padding: 14px 16px; }
   .invite-hero {
     grid-template-columns: 1fr;
+    justify-items: center;
     padding: 22px 16px 18px;
     gap: 8px;
   }
+  .invite-copy {
+    width: min(100%, 420px);
+    margin-inline: auto;
+    text-align: center;
+  }
   .invite-title span,
   .invite-title em { font-size: clamp(3.4rem, 18vw, 4.8rem); }
+  .invite-tags { justify-content: center; }
+  .invite-intro { margin-inline: auto; }
+  .invite-card {
+    width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .invite-card-label { justify-content: center; }
   .invite-row { grid-template-columns: 1fr; }
   .invite-cta { width: 100%; }
-  .gate-scene { margin-top: 8px; }
-  .invite-foot { flex-wrap: wrap; }
+  .invite-gate .host-link { display: inline-block; }
+  .gate-scene {
+    width: min(100%, 360px);
+    margin: 8px auto 0;
+  }
+  .invite-foot {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 8px 16px;
+  }
+  .shell {
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  .hero-card,
+  .section,
+  .pass {
+    margin-inline: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

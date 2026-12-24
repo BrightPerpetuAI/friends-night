@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { requireHost } from "@/lib/admin";
+import { rejectUnsupportedAdminMethod, requireHost } from "@/lib/admin";
 import { rejectCrossSite } from "@/lib/auth";
 import { clip } from "@/lib/codes";
 import { sql } from "@/lib/db";
@@ -103,6 +103,10 @@ async function syncItems(
       await sql(`delete from ${table} where id = $1 and event_id = $2`, [row.id, eventId]);
     }
   }
+}
+
+export async function GET() {
+  return rejectUnsupportedAdminMethod();
 }
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {

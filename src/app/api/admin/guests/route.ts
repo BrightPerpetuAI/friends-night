@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { requireHost } from "@/lib/admin";
+import { rejectUnsupportedAdminMethod, requireHost } from "@/lib/admin";
 import { rejectCrossSite } from "@/lib/auth";
 import { clip, generateInviteCode, normalizeInviteCode } from "@/lib/codes";
 import { sql } from "@/lib/db";
@@ -19,6 +19,10 @@ async function uniqueCode(): Promise<string> {
     if (!existing[0]) return code;
   }
   throw new Error("invite code exhausted");
+}
+
+export async function GET() {
+  return rejectUnsupportedAdminMethod();
 }
 
 export async function POST(request: Request) {

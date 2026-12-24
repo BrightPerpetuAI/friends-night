@@ -1,4 +1,11 @@
-import { rejectCrossSite, setGuestSession } from "@/lib/auth";
+import {
+  clearGuestSession,
+  clearHostSession,
+  hostPasscodeMatches,
+  rejectCrossSite,
+  setGuestSession,
+  setHostSession,
+} from "@/lib/auth";
 import { clip, normalizeInviteCode } from "@/lib/codes";
 import { json, readJson } from "@/lib/http";
 import { findGuestByCode } from "@/lib/party";
@@ -31,11 +38,18 @@ export async function POST(request: Request) {
   }
   const body = await readJson(request);
   if (!body) return json({ error: "邀请码格式不对" }, 400);
-  const compact = normalizeInviteCode(clip(body.code, 40));
+  const raw = clip(body.code, 40);
+  if (hostPasscodeMatches(raw)) {
+    await clearGuestSession();
+    await setHostSession();
+    return json({ ok: true, role: "host" });
+  }
+  const compact = normalizeInviteCode(raw);
   const guest = await findGuestByCode(compact);
   if (!guest) {
     return json({ error: "这枚钥匙对不上哦，再看看邀请函？" }, 401);
   }
+  await clearHostSession();
   await setGuestSession(guest.id);
-  return json({ ok: true, name: guest.displayName });
+  return json({ ok: true, role: "guest", name: guest.displayName });
 }

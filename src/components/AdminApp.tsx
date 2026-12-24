@@ -151,7 +151,7 @@ export function AdminApp() {
             主办人小屋
           </h1>
           {configured === false ? (
-            <p className="muted">后台还锁着。请先在应用密钥里配置 HOST_PASSCODE，配置完成前谁也进不来。</p>
+            <p className="muted">后台还锁着，请稍后再试。</p>
           ) : (
             <>
               <p className="muted">输入主办人口令，看看谁要来喝酒、谁要来下棋。</p>

@@ -96,8 +96,8 @@ insert into events (
   'Housewarming Party',
   '喝酒 & 玩桌游',
   '新家地址会在你回复后悄悄告诉你 · Address after you RSVP',
-  '舒服就好，带上桌游如果有的话 · Come cozy',
-  '明义 刚搬进新家，想请你来喝一杯、开一局。鸡尾酒可以点，棋牌可以吵，沙发可以瘫。',
+  '舒服就好 · Come cozy',
+  '',
   true
 );
 

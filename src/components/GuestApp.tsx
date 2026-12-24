@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CocktailPair, DrinkArt, GameArt, SlotArt } from "@/components/Art";
 import { GateScene } from "@/components/GateScene";
@@ -32,13 +31,6 @@ type GuestPayload = {
   games?: Choice[];
   rsvp?: Rsvp;
 };
-type Vibes = {
-  respondedCount: number;
-  slots: { id: string; label: string; detail: string; votes: number }[];
-  drinks: { id: string; nameZh: string; votes: number }[];
-  games: { id: string; nameZh: string; votes: number }[];
-};
-
 const emptyRsvp: Rsvp = {
   status: "",
   note: "",
@@ -67,7 +59,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
   const [busy, setBusy] = useState(false);
   const [data, setData] = useState<GuestPayload | null>(null);
   const [draft, setDraft] = useState<Rsvp>(emptyRsvp);
-  const [vibes, setVibes] = useState<Vibes | null>(null);
   const [confetti, setConfetti] = useState(0);
 
   async function loadGuest(): Promise<boolean> {
@@ -80,12 +71,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     return true;
   }
 
-  async function loadVibes() {
-    const response = await fetch("/api/guest/vibes", { cache: "no-store" });
-    if (!response.ok) return;
-    setVibes((await response.json()) as Vibes);
-  }
-
   async function unlock(nextCode: string, animated: boolean) {
     setBusy(true);
     setError("");
@@ -94,11 +79,15 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ code: nextCode }),
     });
-    const payload = (await response.json().catch(() => ({}))) as { error?: string };
+    const payload = (await response.json().catch(() => ({}))) as { error?: string; role?: string };
     if (!response.ok) {
       setBusy(false);
       setPhase("gate");
       setError(payload.error || "这枚钥匙对不上哦");
+      return;
+    }
+    if (payload.role === "host") {
+      window.location.assign("/admin");
       return;
     }
     const reduceMotion =
@@ -119,7 +108,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     }
     const guest = await fetch("/api/guest", { cache: "no-store" }).then((res) => res.json() as Promise<GuestPayload>);
     setPhase(guest.rsvp?.status ? "saved" : "party");
-    if (guest.rsvp?.status) await loadVibes();
   }
 
   useEffect(() => {
@@ -138,7 +126,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
       const response = await fetch("/api/guest", { cache: "no-store" });
       const payload = (await response.json()) as GuestPayload;
       setPhase(payload.rsvp?.status ? "saved" : "party");
-      if (payload.rsvp?.status) await loadVibes();
     })();
     return () => {
       cancelled = true;
@@ -171,7 +158,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
       return;
     }
     await loadGuest();
-    await loadVibes();
     setConfetti((value) => value + 1);
     setPhase("saved");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -182,7 +168,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     await fetch("/api/guest", { method: "DELETE" });
     setData(null);
     setDraft(emptyRsvp);
-    setVibes(null);
     setCode("");
     setPhase("gate");
     document.title = "暖居邀请函";
@@ -255,9 +240,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                 </button>
               </div>
               {error ? <p className="error">{error}</p> : null}
-              <Link className="host-link" href="/admin">
-                主办人入口
-              </Link>
             </form>
           </section>
           <GateScene open={doorOpen} />
@@ -366,41 +348,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
             </button>
           </div>
         </section>
-
-        <section className="paper section">
-          <h2 className="display">大家的气氛</h2>
-          <p className="muted">只显示合计，不透露其他朋友是谁。Group vibes, no names.</p>
-          <p className="vibe-count">{vibes ? `${vibes.respondedCount} 位朋友已经回复` : "正在收集气氛…"}</p>
-          <h3>最受欢迎的时段</h3>
-          {(vibes?.slots ?? []).slice(0, 3).map((slot) => (
-            <div className="vibe" key={slot.id}>
-              <span>
-                {slot.label} · {slot.detail}
-              </span>
-              <b>{slot.votes}</b>
-            </div>
-          ))}
-          <h3>最想喝</h3>
-          {(vibes?.drinks ?? [])
-            .filter((drink) => drink.votes > 0)
-            .slice(0, 3)
-            .map((drink) => (
-              <div className="vibe" key={drink.id}>
-                <span>{drink.nameZh}</span>
-                <b>{drink.votes}</b>
-              </div>
-            ))}
-          <h3>最想玩</h3>
-          {(vibes?.games ?? [])
-            .filter((game) => game.votes > 0)
-            .slice(0, 3)
-            .map((game) => (
-              <div className="vibe" key={game.id}>
-                <span>{game.nameZh}</span>
-                <b>{game.votes}</b>
-              </div>
-            ))}
-        </section>
       </main>
     );
   }
@@ -417,8 +364,8 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
         <p style={{ margin: 0 }}>
           {data.event.title} · {data.event.themeLine}
         </p>
-        <p className="muted">{data.event.hostNote}</p>
-        <div className="chip-row">
+        {data.event.hostNote.trim() ? <p className="muted">{data.event.hostNote}</p> : null}
+        <div className="chip-row" style={{ marginTop: 12 }}>
           <span className="chip">{data.event.locationHint}</span>
           <span className="chip">{data.event.dressHint}</span>
         </div>

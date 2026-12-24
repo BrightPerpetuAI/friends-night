@@ -1,16 +1,14 @@
-import { readGuestSession } from "@/lib/auth";
+import { requireHost } from "@/lib/admin";
 import { sql } from "@/lib/db";
 import { json } from "@/lib/http";
-import { findGuestById, getActiveEvent } from "@/lib/party";
+import { getActiveEvent } from "@/lib/party";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const session = await readGuestSession();
-  if (!session) return json({ error: "还没有拆开邀请函" }, 401);
-  const guest = await findGuestById(session.guestId);
-  if (!guest) return json({ error: "这枚钥匙已经失效了" }, 401);
+  const denied = await requireHost();
+  if (denied) return denied;
   const active = await getActiveEvent();
   if (!active) return json({ error: "派对还在布置中" }, 404);
 

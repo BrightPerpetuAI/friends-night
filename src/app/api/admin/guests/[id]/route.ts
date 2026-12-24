@@ -1,4 +1,4 @@
-import { requireHost } from "@/lib/admin";
+import { rejectUnsupportedAdminMethod, requireHost } from "@/lib/admin";
 import { rejectCrossSite } from "@/lib/auth";
 import { clip } from "@/lib/codes";
 import { sql } from "@/lib/db";
@@ -6,6 +6,10 @@ import { json, readJson } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+export async function GET() {
+  return rejectUnsupportedAdminMethod();
+}
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const blocked = rejectCrossSite(request);
