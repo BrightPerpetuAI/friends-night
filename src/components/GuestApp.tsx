@@ -59,44 +59,6 @@ function statusLabel(status: string): string {
   return "还没选";
 }
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function sheen(event: React.PointerEvent<HTMLButtonElement>) {
-  const rect = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
-}
-
-function CheckMark() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3.2 8.2 6.4 11.4 12.8 4.6" />
-    </svg>
-  );
-}
-
-function Doorway({
-  mode,
-  children,
-}: {
-  mode: "closed" | "pulse" | "opening";
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`doorway ${mode}`} aria-hidden={mode === "opening"}>
-      <div className="bloom" />
-      <div className="door-row">
-        <div className="door door-left" />
-        <div className="door door-right" />
-      </div>
-      <div className="seam" />
-      {children}
-    </div>
-  );
-}
-
 export function GuestApp({ initialCode }: { initialCode: string }) {
   const [phase, setPhase] = useState<"boot" | "gate" | "opening" | "party" | "saved">("boot");
   const [code, setCode] = useState(initialCode);
@@ -106,7 +68,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
   const [draft, setDraft] = useState<Rsvp>(emptyRsvp);
   const [vibes, setVibes] = useState<Vibes | null>(null);
   const [confetti, setConfetti] = useState(0);
-  const [pulsing, setPulsing] = useState(false);
 
   async function loadGuest(): Promise<boolean> {
     const response = await fetch("/api/guest", { cache: "no-store" });
@@ -127,7 +88,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
   async function unlock(nextCode: string, animated: boolean) {
     setBusy(true);
     setError("");
-    if (animated) setPulsing(true);
+    if (animated) setPhase("opening");
     const response = await fetch("/api/unlock", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -136,23 +97,13 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     const payload = (await response.json().catch(() => ({}))) as { error?: string };
     if (!response.ok) {
       setBusy(false);
-      setPulsing(false);
       setPhase("gate");
       setError(payload.error || "这枚钥匙对不上哦");
       return;
     }
-    setPulsing(false);
+    if (animated) await new Promise((resolve) => setTimeout(resolve, 900));
+    const ok = await loadGuest();
     setBusy(false);
-    if (animated) setPhase("opening");
-    const reveal =
-      animated && !prefersReducedMotion()
-        ? new Promise((resolve) => setTimeout(resolve, 1050))
-        : Promise.resolve();
-    const loaded = loadGuest().then(async (ok) => {
-      if (ok) await loadVibes();
-      return ok;
-    });
-    const [ok] = await Promise.all([loaded, reveal]);
     if (!ok) {
       setPhase("gate");
       setError("邀请函暂时打不开，请再试一次");
@@ -163,17 +114,13 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     }
     const guest = await fetch("/api/guest", { cache: "no-store" }).then((res) => res.json() as Promise<GuestPayload>);
     setPhase(guest.rsvp?.status ? "saved" : "party");
+    if (guest.rsvp?.status) await loadVibes();
   }
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       if (initialCode.trim()) {
-        setPhase("boot");
-        if (!prefersReducedMotion()) {
-          await new Promise((resolve) => setTimeout(resolve, 420));
-        }
-        if (cancelled) return;
         await unlock(initialCode, true);
         return;
       }
@@ -236,27 +183,33 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
     document.title = "暖居邀请函";
   }
 
-  const doorwayMode = phase === "opening" ? "opening" : pulsing ? "pulse" : "closed";
-  const showDoorway = phase === "boot" || phase === "gate" || phase === "opening" || !data;
-
-  const gatePlaque = (
-    <section className="plaque">
-      <div className="seal">
-        <HouseKey />
-      </div>
-      {phase === "boot" || phase === "opening" ? (
-        <>
-          <p className="display" style={{ fontSize: "1.8rem", margin: "8px 0" }}>
+  if (phase === "boot" || phase === "opening") {
+    return (
+      <main className="gate-wrap">
+        <section className={`paper envelope ${phase === "opening" ? "open" : ""}`}>
+          <div className="seal">
+            <HouseKey />
+          </div>
+          <p className="display" style={{ fontSize: "2rem", margin: "8px 0" }}>
             {phase === "opening" ? "钥匙转了一下…" : "正在找你的邀请函"}
           </p>
           <p className="muted">A little key, a little party.</p>
-        </>
-      ) : (
-        <>
+        </section>
+      </main>
+    );
+  }
+
+  if (phase === "gate" || !data) {
+    return (
+      <main className="gate-wrap">
+        <section className="paper envelope">
+          <div className="seal">
+            <HouseKey />
+          </div>
           <p className="chip" style={{ display: "inline-block" }}>
             VIP House Key
           </p>
-          <h1 className="display" style={{ fontSize: "2.2rem", margin: "12px 0 6px" }}>
+          <h1 className="display" style={{ fontSize: "2.4rem", margin: "10px 0 6px" }}>
             拆开这封邀请函
           </h1>
           <p className="muted">输入你的专属邀请码。</p>
@@ -277,7 +230,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
               spellCheck={false}
               aria-label="邀请码"
             />
-            <div style={{ marginTop: 18 }}>
+            <div style={{ marginTop: 16 }}>
               <button className="btn" type="submit" disabled={busy || !code.trim()}>
                 {busy ? "正在开门…" : "用钥匙开门"}
               </button>
@@ -287,33 +240,25 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
           <Link className="host-link" href="/admin">
             主办人入口
           </Link>
-        </>
-      )}
-    </section>
-  );
-
-  if (showDoorway && (phase === "boot" || phase === "gate" || !data)) {
-    return (
-      <main className="gate-wrap">
-        <Doorway mode={doorwayMode}>{gatePlaque}</Doorway>
+        </section>
       </main>
     );
   }
 
-  if (!data?.event) {
+  if (!data.event) {
     return (
       <main className="shell">
         <section className="paper hero-card">
-          <h1 className="display">欢迎你，{data?.guest.name}！</h1>
+          <h1 className="display">欢迎你，{data.guest.name}！</h1>
           <p className="muted">派对还在布置中，稍后再来看看。</p>
         </section>
       </main>
     );
   }
 
-  if (phase === "saved" || (phase === "opening" && Boolean(data.rsvp?.status))) {
-    const pass = (
-      <main className="shell lounge">
+  if (phase === "saved") {
+    return (
+      <main className="shell">
         <Confetti fire={confetti} />
         <section className="paper hero-card pass">
           <div className="clink">
@@ -332,9 +277,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
           </p>
           <div className="chip-row" style={{ marginTop: 12 }}>
             <span className="chip">{statusLabel(draft.status)}</span>
-            <span className="chip">
-              钥匙 <span className="mono">{data.guest.inviteCode}</span>
-            </span>
+            <span className="chip">钥匙 {data.guest.inviteCode}</span>
           </div>
           <div className="pass-block">
             <span className="pass-label">能来的时段</span>
@@ -434,19 +377,10 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
         </section>
       </main>
     );
-    if (phase === "opening") {
-      return (
-        <>
-          {pass}
-          <Doorway mode="opening">{gatePlaque}</Doorway>
-        </>
-      );
-    }
-    return pass;
   }
 
-  const party = (
-    <main className="shell lounge">
+  return (
+    <main className="shell">
       <section className="paper hero-card">
         <p className="chip" style={{ display: "inline-block" }}>
           {data.event.subtitle || "Housewarming Party"}
@@ -476,7 +410,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                 type="button"
                 className={`pick ${on ? "on" : ""}`}
                 aria-pressed={on}
-                onPointerMove={sheen}
                 onClick={() => setDraft((current) => ({ ...current, slotIds: toggle(current.slotIds, slot.id) }))}
               >
                 <span className="art">
@@ -490,7 +423,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                   <br />
                   <span className="muted">{slot.detail}</span>
                 </span>
-                <span className="tick">{on ? <CheckMark /> : null}</span>
+                <span className="tick">{on ? "✓" : ""}</span>
               </button>
             );
           })}
@@ -509,7 +442,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                 type="button"
                 className={`pick ${on ? "on" : ""}`}
                 aria-pressed={on}
-                onPointerMove={sheen}
                 onClick={() => setDraft((current) => ({ ...current, drinkIds: toggle(current.drinkIds, drink.id) }))}
               >
                 <span className="art">
@@ -522,7 +454,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                   <br />
                   <span className="muted">{drink.blurb}</span>
                 </span>
-                <span className="tick">{on ? <CheckMark /> : null}</span>
+                <span className="tick">{on ? "✓" : ""}</span>
               </button>
             );
           })}
@@ -548,7 +480,6 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                 type="button"
                 className={`pick ${on ? "on" : ""}`}
                 aria-pressed={on}
-                onPointerMove={sheen}
                 onClick={() => setDraft((current) => ({ ...current, gameIds: toggle(current.gameIds, game.id) }))}
               >
                 <span className="art">
@@ -561,7 +492,7 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
                   <br />
                   <span className="muted">{game.blurb}</span>
                 </span>
-                <span className="tick">{on ? <CheckMark /> : null}</span>
+                <span className="tick">{on ? "✓" : ""}</span>
               </button>
             );
           })}
@@ -610,15 +541,4 @@ export function GuestApp({ initialCode }: { initialCode: string }) {
       </section>
     </main>
   );
-
-  if (phase === "opening") {
-    return (
-      <>
-        {party}
-        <Doorway mode="opening">{gatePlaque}</Doorway>
-      </>
-    );
-  }
-
-  return party;
 }
